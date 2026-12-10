@@ -1,0 +1,5 @@
+venv/
+.env
+logs/
+RAG_medChat.egg-info/
+RagChatTroubleshoot.txt 
