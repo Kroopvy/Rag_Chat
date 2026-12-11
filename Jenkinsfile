@@ -15,7 +15,7 @@ pipeline {
                     echo 'Cloning GitHub repo to Jenkins...'
                     checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[credentialsId: 'ragChat_tok', url: 'https://github.com/Kroopvy/Rag_Chat.git']])
                 //     checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[credentialsId: 'ragChat_tok', url: 'https://github.com/Kroopvy/Rag_Chat.git']])
-                // }
+                 }
             }
         }
 
@@ -61,7 +61,7 @@ pipeline {
         //         }
         //     }
         // }
-    }
+    
 }
 
 }
