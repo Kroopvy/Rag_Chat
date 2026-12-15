@@ -4,7 +4,7 @@ pipeline {
     environment {
         AWS_REGION = 'us-east-1'
         ECR_REPO = 'rag-repo'
-        IMAGE_TAG = 'v2.0'      
+        IMAGE_TAG = 'v2'      
         SERVICE_NAME = 'ragMedChat'
     }
 
