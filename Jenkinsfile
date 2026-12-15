@@ -3,9 +3,9 @@ pipeline {
 
     environment {
         AWS_REGION = 'us-east-1'
-        ECR_REPO = 'geoapp'
-        IMAGE_TAG = 'latest'
-        SERVICE_NAME = 'llmops-medical-service'
+        ECR_REPO = 'rag-repo'
+        IMAGE_TAG = 'v2.0'      
+        SERVICE_NAME = 'ragMedChat'
     }
 
     stages {
@@ -43,7 +43,7 @@ pipeline {
 
         //  stage('Deploy to AWS App Runner') {
         //     steps {
-        //         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-token']]) {
+        //         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-ecr']]) {
         //             script {
         //                 def accountId = sh(script: "aws sts get-caller-identity --query Account --output text", returnStdout: true).trim()
         //                 def ecrUrl = "${accountId}.dkr.ecr.${env.AWS_REGION}.amazonaws.com/${env.ECR_REPO}"
