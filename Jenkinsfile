@@ -1,16 +1,16 @@
 pipeline {
     agent any
 
-    // options {
-    //     timeout(time: 60, unit: 'MINUTES')
-    // }     
+    options {
+        timeout(time: 60, unit: 'MINUTES')
+    }     
 
-    // environment {
-    //     AWS_REGION = 'us-east-1'
-    //     ECR_REPO = 'rag-repo'
-    //     IMAGE_TAG = 'v2'      
-    //     SERVICE_NAME = 'ragMedChat'
-    // }
+    environment {
+        AWS_REGION = 'us-east-1'
+        ECR_REPO = 'rag-repo'
+        IMAGE_TAG = 'v2'      
+        SERVICE_NAME = 'ragChatService'
+    }
 
     stages {
         stage('Clone GitHub Repo') {
@@ -23,33 +23,33 @@ pipeline {
             }
         }
 
-        // stage('Build, Scan, and Push Docker Image to ECR') {
-        //     steps {
-        //         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-ecr']]) {
-        //             script {
-        //                 def accountId = sh(script: "aws sts get-caller-identity --query Account --output text", returnStdout: true).trim()
-        //                 def ecrUrl = "${accountId}.dkr.ecr.${env.AWS_REGION}.amazonaws.com/${env.ECR_REPO}"
-        //                 def imageFullTag = "${ecrUrl}:${IMAGE_TAG}"
+        stage('Build, Scan, and Push Docker Image to ECR') {
+            steps {
+                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'ecr-cred']]) {
+                    script {
+                        def accountId = sh(script: "aws sts get-caller-identity --query Account --output text", returnStdout: true).trim()
+                        def ecrUrl = "${accountId}.dkr.ecr.${env.AWS_REGION}.amazonaws.com/${env.ECR_REPO}"
+                        def imageFullTag = "${ecrUrl}:${IMAGE_TAG}"
 
-        //                 sh """
-        //                 aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${ecrUrl}
-        //                 docker build --progress=plain -t ${env.ECR_REPO}:${IMAGE_TAG} .
-        //                 trivy image --severity HIGH,CRITICAL --cache-dir --format json -o trivy-report.json ${env.ECR_REPO}:${IMAGE_TAG} || true
-        //                 docker tag ${env.ECR_REPO}:${IMAGE_TAG} ${imageFullTag} 
-        //                 docker push ${imageFullTag}
-        //                 """
+                        sh """
+                        aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${ecrUrl}
+                        docker build --progress=plain -t ${env.ECR_REPO}:${IMAGE_TAG} .
+                        trivy image --severity HIGH,CRITICAL --cache-dir --format json -o trivy-report.json ${env.ECR_REPO}:${IMAGE_TAG} || true
+                        docker tag ${env.ECR_REPO}:${IMAGE_TAG} ${imageFullTag} 
+                        docker push ${imageFullTag}
+                        """
 
-        //                 archiveArtifacts artifacts: 'trivy-report.json', allowEmptyArchive: true
-        //             }
-        //         }
+                        archiveArtifacts artifacts: 'trivy-report.json', allowEmptyArchive: true
+                    }
+                }
 
-        //     steps{
-        //      script {
-        //         sh """
-        //         docker builder prune -f --keep-storage 10GB
-        //         """
-        //     }
-        // }
+            steps{
+             script {
+                sh """
+                docker builder prune -f --keep-storage 10GB
+                """
+            }
+        }
 
         //  stage('Deploy to AWS App Runner') {
         //     steps {
