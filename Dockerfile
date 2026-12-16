@@ -15,8 +15,8 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 ## Copying all contents from local to container
-COPY requirements.txt    
-COPY setup.py
+COPY requirements.txt .   
+COPY setup.py .
 
 # Install Python dependencies
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
