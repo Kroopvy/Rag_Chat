@@ -18,8 +18,8 @@ RUN apt-get update && apt-get install -y \
 COPY requirements.txt .   
 COPY setup.py .
 
-# Install Python dependencies
-RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+# Install Python dependencies #--no-cache-dir
+RUN pip install  torch --index-url https://download.pytorch.org/whl/cpu   
 
 COPY . .
 
