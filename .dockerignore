@@ -1,0 +1,9 @@
+.git/
+.github/
+custom-jenkins/
+logs/
+data/
+*.egg-info/
+**/__pycache__/
+*.pyc
+Jenkinsfile

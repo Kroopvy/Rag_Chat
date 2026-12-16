@@ -13,7 +13,7 @@ RUN apt-get update -y && \
     . /etc/os-release && \
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian ${VERSION_CODENAME} stable" > /etc/apt/sources.list.d/docker.list && \
     apt-get update -y && \
-    apt-get install -y docker-ce docker-ce-cli containerd.io && \
+    apt-get install -y docker-ce-cli  && \       
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Add Jenkins user to the Docker group (create if it doesn't exist)
@@ -21,8 +21,8 @@ RUN groupadd -f docker && \
     usermod -aG docker jenkins
 
 # Create the Docker directory and volume for DinD
-RUN mkdir -p /var/lib/docker
-VOLUME /var/lib/docker
+#RUN mkdir -p /var/lib/docker
+#VOLUME /var/lib/docker
 
 # Switch back to the Jenkins user
 USER jenkins
