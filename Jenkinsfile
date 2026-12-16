@@ -42,7 +42,7 @@ pipeline {
                         archiveArtifacts artifacts: 'trivy-report.json', allowEmptyArchive: true
                     }
                 }
-
+            }
             steps{
              script {
                 sh """
