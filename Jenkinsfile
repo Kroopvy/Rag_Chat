@@ -85,6 +85,7 @@ pipeline {
                        sh """
                        SERVICE_ARN=\$(aws ecs list-services --query "ServiceSummaryList[?ServiceName=='${SERVICE_NAME}'].ServiceArn" --output text --region ${AWS_REGION})
                        echo "Found ECS Service ARN: \$SERVICE_ARN"    
+                       aws ecs update-service --cluster ${CLUSTER_NAME} --service ${SERVICE_NAME} --task-definition ${TASK_DEFINITION} --force-new-deployment --region ${AWS_REGION}
                        aws ecs start-deployment --service-arn \$SERVICE_ARN --region ${AWS_REGION}
                        """                }
                 }
