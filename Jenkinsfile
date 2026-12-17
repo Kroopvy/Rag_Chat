@@ -39,7 +39,7 @@ pipeline {
                         trivy image --severity HIGH,CRITICAL --cache-dir --format json -o trivy-report.json ${env.ECR_REPO}:${IMAGE_TAG} || true
                         docker tag ${env.ECR_REPO}:${IMAGE_TAG} ${imageFullTag} 
                         docker push ${imageFullTag}
-                        docker builder prune -f --reserved-space10GB
+                        docker builder prune -f --reserved-space 10GB
                         """
 
                         archiveArtifacts artifacts: 'trivy-report.json', allowEmptyArchive: true
