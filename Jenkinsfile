@@ -9,7 +9,7 @@ pipeline {
         AWS_REGION = 'us-east-1'
         ECR_REPO = 'rag-repo'
         IMAGE_TAG = 'v2'      
-        CLUSTER_NAME = 'rag-cluster'
+        CLUSTER_NAME = 'ragCluster'
         SERVICE_NAME = 'ragChatService'
         TASK_DEFINITION = 'ragTasks'
     }
