@@ -10,7 +10,7 @@ pipeline {
         ECR_REPO = 'rag-repo'
         IMAGE_TAG = 'v2'      
         CLUSTER_NAME = 'ragCluster'
-        SERVICE_NAME = 'ragChatService'
+        SERVICE_NAME = 'ragServ'
         TASK_DEFINITION = 'ragTasks'
     }
 
@@ -74,20 +74,20 @@ pipeline {
             steps {
                 withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'ecr-cred']]) {
                     script {
-                         def accountId = sh(script: "aws sts get-caller-identity --query Account --output text", returnStdout: true).trim()
-                         def ecrUrl = "${accountId}.dkr.ecr.${env.AWS_REGION}.amazonaws.com/${env.ECR_REPO}"
-                         def imageFullTag = "${ecrUrl}:${IMAGE_TAG}"  
+                        //  def accountId = sh(script: "aws sts get-caller-identity --query Account --output text", returnStdout: true).trim()
+                        //  def ecrUrl = "${accountId}.dkr.ecr.${env.AWS_REGION}.amazonaws.com/${env.ECR_REPO}"
+                        //  def imageFullTag = "${ecrUrl}:${IMAGE_TAG}"  
                            //def taskDefinition = "aws ecs update-service --cluster ${CLUSTER_NAME} --service ${SERVICE_NAME}  --task-definition ${TASK_DEFINITION}  --force-new-deployment --region ${AWS_REGION}"
 
                         echo "Triggering deployment to AWS ECS..."
 
-                        //sh "aws ecs update-service --cluster ${CLUSTER_NAME} --service ${SERVICE_NAME} --task-definition ${TASK_DEFINITION} --force-new-deployment --region ${AWS_REGION}"
-                       sh """
-                       SERVICE_ARN=\$(aws ecs list-services --query "ServiceSummaryList[?ServiceName=='${SERVICE_NAME}'].ServiceArn" --output text --region ${AWS_REGION})
-                       echo "Found ECS Service ARN: \$SERVICE_ARN"    
-                       aws ecs update-service --cluster ${CLUSTER_NAME} --service ${SERVICE_NAME} --task-definition ${TASK_DEFINITION} --force-new-deployment --region ${AWS_REGION}
-                       aws ecs start-deployment --service-arn \$SERVICE_ARN --region ${AWS_REGION}
-                       """                }
+                        sh "aws ecs update-service --cluster ${CLUSTER_NAME} --service ${SERVICE_NAME} --task-definition ${TASK_DEFINITION} --force-new-deployment --region ${AWS_REGION}"
+                    //    sh """
+                    //    SERVICE_ARN=\$(aws ecs list-services --query "ServiceSummaryList[?ServiceName=='${SERVICE_NAME}'].ServiceArn" --output text --region ${AWS_REGION})
+                    //    echo "Found ECS Service ARN: \$SERVICE_ARN"    
+                    //    aws ecs update-service --cluster ${CLUSTER_NAME} --service ${SERVICE_NAME} --task-definition ${TASK_DEFINITION} --force-new-deployment --region ${AWS_REGION}
+                    //    aws ecs start-deployment --service-arn \$SERVICE_ARN --region ${AWS_REGION}
+                    //    """                }
                 }
             }
         }
