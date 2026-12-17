@@ -9,7 +9,9 @@ pipeline {
         AWS_REGION = 'us-east-1'
         ECR_REPO = 'rag-repo'
         IMAGE_TAG = 'v2'      
+        CLUSTER_NAME = 'rag-cluster'
         SERVICE_NAME = 'ragChatService'
+        TASK_DEFINITION = 'ragTasks'
     }
 
     stages {
@@ -37,7 +39,7 @@ pipeline {
                         trivy image --severity HIGH,CRITICAL --cache-dir --format json -o trivy-report.json ${env.ECR_REPO}:${IMAGE_TAG} || true
                         docker tag ${env.ECR_REPO}:${IMAGE_TAG} ${imageFullTag} 
                         docker push ${imageFullTag}
-                        docker builder prune -f --keep-storage 10GB
+                        docker builder prune -f --reserved-space10GB
                         """
 
                         archiveArtifacts artifacts: 'trivy-report.json', allowEmptyArchive: true
@@ -45,7 +47,7 @@ pipeline {
                 }
             }
            
-        }
+          }
         //  stage('Deploy to AWS App Runner') {
         //     steps {
         //         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-ecr']]) {
@@ -67,6 +69,25 @@ pipeline {
         //     }
         // }
     
+
+          stage('Deploy to AWS ECS') {
+            steps {
+                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'ecr-cred']]) {
+                    script {
+                           
+                           //def taskDefinition = "aws ecs update-service --cluster ${CLUSTER_NAME} --service ${SERVICE_NAME}  --task-definition ${TASK_DEFINITION}  --force-new-deployment --region ${AWS_REGION}"
+
+                        echo "Triggering deployment to AWS ECS..."
+
+                        sh "aws ecs update-service --cluster ${CLUSTER_NAME} --service ${SERVICE_NAME} --task-definition ${TASK_DEFINITION} --force-new-deployment --region ${AWS_REGION}"
+                       
+                    }
+                }
+            }
+        }
+
+
+
     }
 
 }
