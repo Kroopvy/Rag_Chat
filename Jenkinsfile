@@ -10,7 +10,7 @@ pipeline {
         ECR_REPO = 'rag-repo'
         IMAGE_TAG = 'v2'      
         CLUSTER_NAME = 'ragCluster'
-        SERVICE_NAME = 'ragServe'
+        SERVICE_NAME = 'ragServv'
         TASK_DEFINITION = 'ragTask'
     }
 
